@@ -1,0 +1,37 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>تحميل مباشر - MediaSaver</title>
+  <style>
+    body { text-align:center; font-family: Arial; background:#f7f7f7; }
+    h2 { color:#007bff; }
+    input, button { padding:10px; margin-top:10px; width:70%; }
+    button { background:#007bff; color:white; border:none; cursor:pointer; }
+    button:hover { background:#0056b3; }
+    #result { margin-top:15px; color:green; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <h2>📥 تحميل مباشر</h2>
+  <p>ألصق رابط الفيديو من YouTube للتحميل.</p>
+  <input id="inputUrl" placeholder="رابط الفيديو">
+  <br>
+  <button onclick="downloadMedia()">ابدأ التحميل</button>
+  <div id="result"></div>
+
+  <script>
+    function downloadMedia() {
+      let url = document.getElementById('inputUrl').value;
+      if(url.trim() === "") {
+        document.getElementById('result').innerText = "❌ يرجى إدخال رابط صحيح.";
+        return;
+      }
+      document.getElementById('result').innerText = "🔄 جاري المعالجة...";
+      // هنا تقدر تربطه بـ API أو خادم خارجي لمعالجة الرابط
+      setTimeout(()=> {
+        document.getElementById('result').innerHTML = "✅ تم تجهيز الرابط: <a href='"+url+"'>تحميل</a>";
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
